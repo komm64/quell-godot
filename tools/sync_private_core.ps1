@@ -30,5 +30,7 @@ $repoRoot = Resolve-FullPath (Join-Path $PSScriptRoot "..")
 $coreRoot = Resolve-FullPath $CoreRepository
 $addonRoot = Resolve-FullPath (Join-Path $repoRoot "addons")
 
-Sync-Addon (Join-Path $coreRoot "engines\godot\addons\quell_core") (Join-Path $addonRoot "quell_core") $addonRoot
+# The addon is the GDExtension alone; remove what older cores installed.
+$oldCore = Join-Path $addonRoot "quell_core"
+if (Test-Path -LiteralPath $oldCore) { Remove-Item -LiteralPath $oldCore -Recurse -Force }
 Sync-Addon (Join-Path $coreRoot "engines\godot\addons\quell_core_native") (Join-Path $addonRoot "quell_core_native") $addonRoot

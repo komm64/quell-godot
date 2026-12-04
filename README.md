@@ -2,7 +2,7 @@
 
 Godot binding and demo project for Quell.
 
-Current developer-alpha package version: `0.3.1-developer-alpha`.
+Current developer-alpha package version: `0.4.0-developer-alpha`.
 
 ## Links
 
@@ -10,14 +10,25 @@ Current developer-alpha package version: `0.3.1-developer-alpha`.
 - Godot Asset Store: <https://store.godotengine.org/asset/komm64/quell/>
 - Releases (developer-alpha packages): <https://github.com/komm64/quell-godot/releases>
 
-This repository contains the public Godot demo wrapper:
+This repository contains the public Godot demo:
 
-- `QuellRuntime` is provided by the synced native GDExtension.
-- `scripts/` and `scenes/` contain the demo UI and risk graph.
-- The analysis and mitigation implementation is provided separately during
-  local development.
+- `QuellFilter` is provided by the native GDExtension (`addons/quell_core_native`).
+- `scripts/`, `scenes/` and `shaders/` contain the demo.
 
 The core implementation is intentionally not committed to this repository.
+
+## What changed in 0.4.0
+
+`QuellFilter` replaces `QuellRuntime`. It runs the same detector and the same
+After limiter as Quell Desktop, on Godot's RenderingDevice (Vulkan): on the
+test cases, its output frames are bit-identical to Quell Desktop's.
+
+- Most frames pass through unchanged. When the picture would flash too much
+  (by Quell's own reading of the WCAG 2.2 flash thresholds), it tries to smooth
+  the change over time to keep it under its own limit. It does not always
+  succeed.
+- The first few flashes pass by design: suppression starts when the count
+  nears the limit, not earlier.
 
 ## Install Private Core Locally
 
@@ -27,8 +38,7 @@ From this repository:
 .\tools\sync_private_core.ps1 ..\quell-core
 ```
 
-That command copies the local core addons into `addons/quell_core` and
-`addons/quell_core_native`. Both directories are ignored by Git.
+That copies the native addon into `addons/quell_core_native` (ignored by Git).
 
 ## Run Demo
 
@@ -36,40 +46,43 @@ That command copies the local core addons into `addons/quell_core` and
 godot --path .
 ```
 
-Without `addons/quell_core`, the demo opens with a missing-core notice. With the
-private core installed, it runs the GPU `RenderingDevice` demo:
+A synthetic flashing scene runs through `QuellFilter`:
 
-- full-size display output
-- reduced Raw and After analysis textures
-- Raw risk from the generated source texture
-- measured After risk from re-analyzing the corrected texture
-- fixed developer-alpha runtime preset
-- Developer Alpha demo suppresses the debug menu and F1 toggle by default. Use
-  `--quell-debug-menu` to enable the debug panel and F1 toggle for local
-  development.
-- `QuellRuntime.enabled` is the public runtime control. Other analyzer,
-  feedback, sampling, solver, and mitigation-policy settings are internal
-  runtime preset details. Developer-alpha packages intentionally keep the
-  public interface to this enabled-only control.
-- HUD graph for Raw, After, and mitigation strength
-- `QuellCompositorEffect`, an optional 3D compositor pass that analyzes the
-  actual scene color buffer and applies mitigation before display.
+- `1`-`4`: pattern (luminance flash, red flash, stripes, mixed)
+- `Space`: Quell on/off. **Off shows the flashing as it is.**
+- `Esc`: quit
+
+The HUD shows Raw and After flash scores (0-10, hazard line at 7) and the
+suppression strength.
 
 ## Addon Use
 
-Copy the developer-alpha package contents into a Godot project and open the
-project once in the Godot editor so the `.gdextension` is indexed. The public
-node-facing API is the native `QuellRuntime` class. Set `enabled` to turn Quell
-on or off; the analyzer, feedback controller, solver, sampling cadence, GPU
-metric reducer, mitigation compute shaders, and required developer-alpha
-logo/URL/Risk overlay are implementation details supplied by the native core
-addon.
+Copy the developer-alpha package into a Godot project and open it once in the
+editor so the `.gdextension` is indexed. Render the game into a `SubViewport`
+and add a `QuellFilter` that points at it:
 
-Developer-alpha packages are experimental developer evaluation builds. They are
-not medical devices, diagnostic tools, prevention or treatment tools,
-certification services, standards-conformance checkers, or guarantees that
-content is safe for photosensitive viewers. Raw Risk and After Risk are internal
-Quell signals, not clinical risk estimates.
+```gdscript
+var filter := QuellFilter.new()
+filter.source_viewport = $Game   # the SubViewport the game renders into
+add_child(filter)                # shows it full screen, suppressed
+```
+
+`enabled` turns Quell on and off. `source_viewport` and `enabled` are the
+whole interface. While enabled, the game is capped at 60 fps with vsync (the
+detector counts per 60 Hz frame). The developer-alpha HUD (Quell name, site
+link and graph) is always drawn over the output and cannot be turned off.
+
+Requirements: Windows x86_64, Godot 4.7 or newer, the Vulkan renderer (Forward+
+or Mobile). The node does nothing in the editor.
+
+## Important
+
+Quell for Godot is an experimental developer evaluation build. **It is not a
+medical device and is not certified against any standard. If you have
+photosensitive epilepsy, do not rely on it.** It is not a diagnostic,
+prevention or treatment tool, a certification service, a standards-conformance
+checker, or a guarantee that content is safe for photosensitive viewers. Raw and
+After scores are internal Quell signals, not clinical risk estimates.
 
 ## License
 
