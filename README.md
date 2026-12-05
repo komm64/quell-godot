@@ -2,6 +2,9 @@
 
 Godot binding and demo project for Quell.
 
+**Quell is not a medical device and is not certified against any standard. If
+you have photosensitive epilepsy, do not rely on it.** See [Important](#important).
+
 Current developer-alpha package version: `0.4.0-developer-alpha`.
 
 ## Links
@@ -23,10 +26,10 @@ The core implementation is intentionally not committed to this repository.
 After limiter as Quell Desktop, on Godot's RenderingDevice (Vulkan): on the
 test cases, its output frames are bit-identical to Quell Desktop's.
 
-- Most frames pass through unchanged. When the picture would flash too much
-  (by Quell's own reading of the WCAG 2.2 flash thresholds), it tries to smooth
-  the change over time to keep it under its own limit. It does not always
-  succeed.
+- When nothing is flashing, it aims to leave the picture as it is. When the
+  picture would flash too much (by Quell's own reading of the WCAG 2.2 flash
+  thresholds), it tries to smooth the change over time to keep it under its own
+  limit. It does not always succeed.
 - The first few flashes pass by design: suppression starts when the count
   nears the limit, not earlier.
 
@@ -77,12 +80,37 @@ or Mobile). The node does nothing in the editor.
 
 ## Important
 
-Quell for Godot is an experimental developer evaluation build. **It is not a
-medical device and is not certified against any standard. If you have
-photosensitive epilepsy, do not rely on it.** It is not a diagnostic,
-prevention or treatment tool, a certification service, a standards-conformance
-checker, or a guarantee that content is safe for photosensitive viewers. Raw and
-After scores are internal Quell signals, not clinical risk estimates.
+These statements apply to all Quell software.
+
+- Quell software is not a medical device. It is not intended to diagnose,
+  prevent, treat or mitigate photosensitive epilepsy or any other condition,
+  and has not been evaluated or approved by any regulatory authority.
+- Because of bugs or malfunctions, Quell software may fail to reduce flashing,
+  may make flashing worse, or may itself cause flashing, flicker or sudden
+  changes in the picture, including where the original content has none (for
+  example when it starts, stops, or recovers from an error).
+- Depending on the PC and its setup (GPU, drivers, display, other software),
+  Quell software may not work correctly or at all, and may cause the problems
+  described above.
+- Quell software has not been certified by, and does not comply with, any
+  standard or test.
+- Quell software uses its own detection criteria, which differ from other
+  tools such as IRIS or the Harding FPA test. Content shown through Quell
+  software may fail those tools. (IRIS and Harding FPA are trademarks of their
+  respective owners, who are not affiliated with and do not endorse Quell
+  software.)
+- If you have a history of seizures or epilepsy, or are concerned, do not rely
+  on Quell software: consult a doctor and avoid flashing content. If you feel
+  dizziness, altered vision, eye or muscle twitching, disorientation or any
+  discomfort, stop at once and seek medical advice.
+- Minors should use Quell software only with the consent and supervision of a
+  parent or guardian.
+- Quell software is provided "as is", without warranty of any kind, express or
+  implied, including fitness for a particular purpose. To the maximum extent
+  permitted by applicable law, the author is not liable for any damage or loss
+  arising from its use.
+- Raw and After scores are internal Quell signals, not clinical risk
+  estimates.
 
 ## License
 
