@@ -49,11 +49,16 @@ That copies the native addon into `addons/quell_core_native` (ignored by Git).
 godot --path .
 ```
 
-A synthetic flashing scene runs through `QuellFilter`:
+The demo opens on a static photosensitivity warning screen (nothing flashes on
+start). Hold `Enter` continuously for 3 seconds to start. The synthetic
+flashing scene starts with `QuellFilter` **on** and fades in over 1 second:
 
 - `1`-`4`: pattern (luminance flash, red flash, stripes, mixed)
-- `Space`: Quell on/off. **Off shows the flashing as it is.**
-- `Esc`: quit
+- `Space`: turn Quell on/off. Turning Quell off pauses the pattern and asks for
+  `Y` to confirm (any other key cancels), and automatically turns Quell back on
+  after at most 10 seconds. **Off shows the flashing as it is.**
+- `Esc` (or losing window focus): stops immediately, turns Quell back on, and
+  returns to the warning screen. `Esc` on the warning screen quits.
 
 The HUD shows Raw and After flash scores (0-10, hazard line at 7) and the
 suppression strength.
