@@ -53,7 +53,7 @@ The demo opens on a static photosensitivity warning screen (nothing flashes on
 start). Hold `Enter` continuously for 3 seconds to start. The synthetic
 flashing scene starts with `QuellFilter` **on** and fades in over 1 second:
 
-- `1`-`4`: pattern (luminance flash, red flash, stripes, mixed)
+- `1`-`3`: pattern (luminance flash, red flash, mixed)
 - `Space`: turn Quell on/off. Turning Quell off pauses the pattern and asks for
   `Y` to confirm (any other key cancels), and automatically turns Quell back on
   after at most 10 seconds. **Off shows the flashing as it is.**
