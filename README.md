@@ -5,7 +5,7 @@ Godot binding and demo project for Quell.
 **Quell is not a medical device and is not certified against any standard. If
 you have photosensitive epilepsy, do not rely on it.** See [Important](#important).
 
-Current developer-alpha package version: `0.4.0-developer-alpha`.
+Current developer-alpha package version: `0.4.1-developer-alpha`.
 
 ## Links
 
@@ -19,6 +19,16 @@ This repository contains the public Godot demo:
 - `scripts/`, `scenes/` and `shaders/` contain the demo.
 
 The core implementation is intentionally not committed to this repository.
+
+## What changed in 0.4.1
+
+Bug fixes in `QuellFilter`; detection and limiting are unchanged.
+
+- Filtering stays enabled when the node leaves and re-enters the scene tree.
+- With several filters at once, the fps cap and vsync are restored to the
+  game's own settings when the last one stops.
+- On a resize or a RenderingDevice error, the filter keeps the last good output
+  instead of showing an unfinished one, and stops submitting after an error.
 
 ## What changed in 0.4.0
 
