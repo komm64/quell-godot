@@ -43,21 +43,26 @@ test cases, its output frames are bit-identical to Quell Desktop's.
 - The first few flashes pass by design: suppression starts when the count
   nears the limit, not earlier.
 
-## Install Private Core Locally
+## Try the Demo
 
-From this repository:
+The demo needs the native addon, which is not committed here. Get it from a
+release:
 
-```powershell
-.\tools\sync_private_core.ps1 ..\quell-core
-```
-
-That copies the native addon into `addons/quell_core_native` (ignored by Git).
-
-## Run Demo
+1. Clone or download this repository.
+2. Download `quell-godot-developer-alpha-<version>.zip` from
+   [Releases](https://github.com/komm64/quell-godot/releases) and unzip it into
+   the repository folder, so that `addons/quell_core_native/` sits next to
+   `project.godot`.
+3. Open the folder in Godot 4.7 or newer (Windows x86_64, Vulkan) and run it,
+   or from a terminal:
 
 ```powershell
 godot --path .
 ```
+
+If the addon is missing, the demo shows a notice instead of the pattern.
+
+### What the demo does
 
 The demo opens on a static photosensitivity warning screen (nothing flashes on
 start). Hold `Enter` continuously for 3 seconds to start. The synthetic
@@ -126,6 +131,17 @@ These statements apply to all Quell software.
   arising from its use.
 - Raw and After scores are internal Quell signals, not clinical risk
   estimates.
+
+## For Maintainers
+
+With the private `quell-core` checked out next to this repository, install the
+locally built addon instead of a release:
+
+```powershell
+.\tools\sync_private_core.ps1 ..\quell-core
+```
+
+That copies the native addon into `addons/quell_core_native` (ignored by Git).
 
 ## License
 

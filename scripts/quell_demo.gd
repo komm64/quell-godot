@@ -104,7 +104,7 @@ func _build_missing_core_notice() -> void:
 	margin.add_theme_constant_override("margin_bottom", 48)
 	bg.add_child(margin)
 	var notice := Label.new()
-	notice.text = "Quell core is not installed: run tools/sync_private_core.ps1 (see README)."
+	notice.text = "Quell core is not installed. Download the developer-alpha ZIP from https://github.com/komm64/quell-godot/releases and unzip it into this project folder, so that addons/quell_core_native/ exists (see README)."
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_theme_color_override("font_color", TEXT_COLOR)
 	notice.add_theme_font_size_override("font_size", 20)
